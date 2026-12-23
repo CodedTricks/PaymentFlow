@@ -14,3 +14,4 @@ groups:
             rate of {{ $value | printf "%.4f" }}, above the configured
             payment_reconciliation_mismatch_threshold. Review recent run details
             at GET /api/admin/reconciliation/runs.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/slo-reconciliation-lag.md"

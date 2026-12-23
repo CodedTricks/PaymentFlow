@@ -20,6 +20,7 @@ groups:
             Check that Fluent Bit DaemonSet pods are running on all nodes
             (kubectl -n logging get pods -o wide) and that /var/log/containers
             is reachable from the pod.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"
 
       # ── Fluent Bit output errors ───────────────────────────────────────────
       # fluentbit_output_errors_total rising means records are being dropped
@@ -37,6 +38,7 @@ groups:
             (output error rate: {{ $value | printf \"%.2f\" }}/s).
             Verify Loki connectivity and credentials in the fluent-bit-secrets
             Secret. Check `kubectl -n logging logs -l app=fluent-bit`.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"
 
       # ── Repeated ERROR logs from the payment backend ──────────────────────
       # Uses Loki's log-count metric exposed via the Loki metrics ruler, or
@@ -62,6 +64,7 @@ groups:
             from the PaymentFlow backend (rate: {{ $value | printf \"%.2f\" }}/s).
             Query Loki for details:
               {job="paymentflow", level="error"} | json | line_format "{{.msg}}"
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"
 
       # ── Auth failure spike ─────────────────────────────────────────────────
       # Auth failures are logged at WARN by the auth middleware. A spike
@@ -78,6 +81,7 @@ groups:
             WARN-level log rate exceeds 10 records/s for 2 minutes.
             Check Loki for auth failure patterns:
               {job="paymentflow", level="warn"} | json | msg =~ "(?i)auth|unauthori[sz]ed|forbidden"
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"
 
       # ── Payment processing errors ──────────────────────────────────────────
       # Payment-specific errors are enriched with `schoolId` and `studentId`
@@ -98,3 +102,4 @@ groups:
             Query Loki:
               {job="paymentflow", level="error"} | json
                 | msg =~ "(?i)payment|transaction|stellar|horizon"
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"

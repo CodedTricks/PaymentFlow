@@ -16,6 +16,7 @@ groups:
           description: >
             Backend pod {{ $labels.pod }} is using {{ $value | humanizePercentage }}
             of its 512Mi memory limit. Investigate heap growth or scale the deployment.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"
 
       - alert: BackendMemoryCritical
         expr: |
@@ -29,6 +30,7 @@ groups:
           description: >
             Backend pod {{ $labels.pod }} is using {{ $value | humanizePercentage }}
             of its 512Mi memory limit. OOM kill may occur. Review docs/k8s-resource-sizing.md.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"
 
       # ── Frontend memory ──────────────────────────────────────────────────────
       # Limit: 384Mi. Alert at 80% (307Mi) warning, 90% (345Mi) critical.
@@ -44,6 +46,7 @@ groups:
           description: >
             Frontend pod {{ $labels.pod }} is using {{ $value | humanizePercentage }}
             of its 384Mi memory limit.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"
 
       # ── Redis memory ─────────────────────────────────────────────────────────
       # Limit: 256Mi. Alert at 80% (204Mi).
@@ -59,6 +62,7 @@ groups:
           description: >
             Redis pod {{ $labels.pod }} memory is {{ $value | humanizePercentage }}
             of its 256Mi limit. Check queue depth and eviction policy.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/redis-degradation.md"
 
       # ── MongoDB memory ───────────────────────────────────────────────────────
       # Limit: 1Gi. Alert at 80% (819Mi).
@@ -74,6 +78,7 @@ groups:
           description: >
             MongoDB pod {{ $labels.pod }} is using {{ $value | humanizePercentage }}
             of its 1Gi memory limit. WiredTiger cache pressure may affect query performance.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/operator-runbooks.md#mongo-or-database-down"
 
       # ── CPU throttling ───────────────────────────────────────────────────────
       # Alert if any payment-critical container is being CPU-throttled > 50% of
@@ -93,3 +98,4 @@ groups:
             Backend pod {{ $labels.pod }} is being CPU-throttled.
             Consider raising the CPU limit or scaling out via the HPA.
             See docs/k8s-resource-sizing.md.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/incident-response.md"

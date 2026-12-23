@@ -1,10 +1,28 @@
 # Signer Key Rotation Runbook
 
+**Owner:** Security / Blockchain Team  
+**Last Reviewed:** 2026-11-23  
+**Review Cadence:** 90 days  
+**Runbook Index:** [`docs/runbooks/README.md`](runbooks/README.md)  
 **Component:** Contract signer key — the Stellar Ed25519 keypair that authorises
 contract invocations (escrow create, release, refund, dispute, resolve, pause, upgrade).  
 **Severity:** Critical — a compromised signer key can drain escrow funds or
 block all contract operations.  
 **Closes:** [#311](https://github.com/onlyonee1/PaymentFlow/issues/311)
+
+## Scope
+
+Covers zero-downtime dual-key rotation of the on-chain Soroban contract signer Ed25519 keypair (distinct from at-rest `SIGNER_MASTER_KEY` rotation in [`docs/runbooks/signer-key-rotation.md`](runbooks/signer-key-rotation.md)).
+
+## Prerequisites
+
+- Freshly generated Ed25519 replacement keypair stored in the approved hardware/secret manager (never in plaintext files or shell history).
+- Authorized `OWNER` / multisig quorum credentials to invoke `rotateSigner` (`IFACE_ROTATE_SIGNER_V1`) on the target network.
+
+## Success Criteria
+
+- New public key is registered on-chain, signs a verified test invocation cleanly, and the old public key is removed from the contract.
+- Old private key is revoked/destroyed and rotation metadata is logged in the security audit trail.
 
 ---
 

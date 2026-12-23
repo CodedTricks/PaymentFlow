@@ -12,3 +12,4 @@ groups:
             {{ $value }} payment jobs have exhausted retries and are awaiting
             operator review. Inspect the admin dead-letter queue and replay or
             resolve each job after investigating its failure reason.
+          runbook_url: "https://github.com/onlyonee1/PaymentFlow/blob/main/docs/runbooks/slo-retry-queue.md"
